@@ -11,7 +11,6 @@ on:
         options:
           - all
           - caddy
-          - spiderfoot
           - file-scanner
           - claude-runner
           - offsec-claude
@@ -36,7 +35,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ALL_IMAGES: '["caddy","claude-runner","file-scanner","gluetun","haproxy-sni","nmap","offsec-claude","spiderfoot","squid-hardened"]'
+  ALL_IMAGES: '["caddy","claude-runner","file-scanner","gluetun","haproxy-sni","nmap","offsec-claude","squid-hardened"]'
 
 jobs:
   plan:
