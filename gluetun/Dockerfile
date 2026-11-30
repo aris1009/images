@@ -4,7 +4,7 @@ FROM docker.io/library/golang:1.27-alpine3.23@sha256:8a5046497cda39860b832ffdbe8
 ARG VERSION
 RUN apk add --no-cache git ca-certificates
 WORKDIR /src
-RUN git clone --depth=1 --branch "${VERSION}" https://github.com/qdm12/gluetun .
+RUN git clone --depth=1 --branch "${VERSION}" https://github.com/passteque/gluetun .
 # Dependency refresh over the upstream go.mod, reviewed 2026-11-23. The tag
 # below pins golang.org/x/crypto v0.45.0, x/net v0.47.0, x/text v0.31.0 and
 # klauspost/compress v1.18.1, all of which current advisory data flags; upstream
@@ -27,9 +27,9 @@ FROM docker.io/library/alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aa
 ARG VERSION
 LABEL \
     org.opencontainers.image.source="https://github.com/aris1009/images" \
-    org.opencontainers.image.documentation="https://github.com/qdm12/gluetun" \
+    org.opencontainers.image.documentation="https://github.com/passteque/gluetun" \
     org.opencontainers.image.title="gluetun (built from source by aris1009/images)" \
-    org.opencontainers.image.description="VPN client rebuilt from pinned qdm12/gluetun source; cosign keyless signed + SLSA provenance + SBOM." \
+    org.opencontainers.image.description="VPN client rebuilt from pinned passteque/gluetun source; cosign keyless signed + SLSA provenance + SBOM." \
     org.opencontainers.image.version=$VERSION \
     org.opencontainers.image.licenses="MIT"
 ENV VPN_SERVICE_PROVIDER=pia \
@@ -162,7 +162,7 @@ ENV VPN_SERVICE_PROVIDER=pia \
 ENTRYPOINT ["/gluetun-entrypoint"]
 EXPOSE 8000/tcp 8888/tcp 8388/tcp 8388/udp
 HEALTHCHECK --interval=5s --timeout=5s --start-period=10s --retries=3 CMD /gluetun-entrypoint healthcheck
-# Runtime deps — mirror upstream qdm12/gluetun Dockerfile so behavior stays identical.
+# Runtime deps — mirror upstream passteque/gluetun Dockerfile so behavior stays identical.
 # OpenVPN 2.5 is pulled from Alpine v3.17 and kept alongside 2.6 so users with
 # OPENVPN_VERSION=2.5 still work. This exact dance is upstream's and must stay in sync.
 RUN apk add --no-cache --update -l wget && \
