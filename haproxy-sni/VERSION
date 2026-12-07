@@ -1,2 +1,2 @@
 # renovate: datasource=docker depName=haproxy
-3.4-alpine
+3.5-alpine
