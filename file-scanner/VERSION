@@ -1,2 +1,2 @@
 # renovate: datasource=docker depName=alpine
-3.24
+3.25
