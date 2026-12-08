@@ -1,6 +1,6 @@
 # Pinned by digest (Renovate bumps this digest and VERSION together).
 # Multi-arch index: linux/amd64 + linux/arm64.
-FROM docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS builder
+FROM docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS builder
 ARG VERSION
 # sha512 of the SQUID_7_8 GitHub archive. It is identical to the hash Alpine's
 # aports recipe publishes for squid-7.8.tar.gz, so two independent packaging
@@ -116,7 +116,7 @@ RUN set -eux; \
     mkdir -p /out/usr/local/bin; \
     cc -O2 -static -s -o /out/usr/local/bin/squid-probe /build/probe.c
 
-FROM docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+FROM docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 ARG VERSION
 
 LABEL \
