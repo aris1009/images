@@ -8,5 +8,5 @@ RUN xcaddy build \
     --with github.com/corazawaf/coraza-caddy/v2@v2.6.2 \
     --replace golang.org/x/net=golang.org/x/net@v0.63.0
 
-FROM docker.io/library/caddy:2.11.9@sha256:0c2243efcf437ab7f7a978f1027fcf0d4f9be8a75df27b1b3fbc5dbe0ffa8cf0
+FROM docker.io/library/caddy:2.11.9@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy
