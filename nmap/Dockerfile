@@ -3,7 +3,7 @@ ARG VERSION
 # Static-build stage. Alpine on amd64 or arm64 is a musl-native environment, so
 # anything compiled here against musl + the static deps below produces a fully
 # static binary with no dynamic loader required at runtime.
-FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 ARG VERSION
 ARG TARGETARCH
 
